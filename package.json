@@ -1,0 +1,25 @@
+{
+  "name": "analytics-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-platform analytics and reporting application (Expo + Node/Express + MySQL).",
+  "workspaces": [
+    "api",
+    "app"
+  ],
+  "scripts": {
+    "db:up": "docker compose up -d mysql",
+    "db:down": "docker compose down",
+    "api:dev": "npm --workspace @analytics-platform/api run dev",
+    "api:migrate": "npm --workspace @analytics-platform/api run migrate",
+    "api:seed": "npm --workspace @analytics-platform/api run seed",
+    "app:web": "npm --workspace @analytics-platform/app run web",
+    "app:ios": "npm --workspace @analytics-platform/app run ios",
+    "app:android": "npm --workspace @analytics-platform/app run android",
+    "lint": "npm --workspace @analytics-platform/api run lint",
+    "test": "npm --workspace @analytics-platform/api run test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
