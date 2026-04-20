@@ -74,11 +74,13 @@ router.get("/me", requireAuth, async (req, res, next) => {
 
 router.post("/logout", requireAuth, async (req, res, next) => {
   try {
-    // Stateless JWT: record the jti so this token is rejected for the rest of its lifetime.
+    // Stateless JWT: record the jti so this token is rejected for the rest of
+    // its lifetime. expires_at mirrors the token's own exp claim so a future
+    // cleanup job can safely drop rows once the token can no longer validate.
     await pool.query(
       `INSERT IGNORE INTO revoked_tokens (jti, user_id, expires_at)
-       VALUES (:jti, :uid, DATE_ADD(NOW(), INTERVAL 7 DAY))`,
-      { jti: req.user.jti, uid: req.user.id },
+       VALUES (:jti, :uid, FROM_UNIXTIME(:exp))`,
+      { jti: req.user.jti, uid: req.user.id, exp: req.user.exp },
     );
     return res.status(204).end();
   } catch (err) {

@@ -15,7 +15,13 @@ export async function requireAuth(req, res, next) {
     if (revoked.length > 0) {
       return res.status(401).json({ error: "Token revoked" });
     }
-    req.user = { id: decoded.sub, email: decoded.email, role: decoded.role, jti: decoded.jti };
+    req.user = {
+      id: decoded.sub,
+      email: decoded.email,
+      role: decoded.role,
+      jti: decoded.jti,
+      exp: decoded.exp,
+    };
     return next();
   } catch (_err) {
     return res.status(401).json({ error: "Invalid or expired token" });
